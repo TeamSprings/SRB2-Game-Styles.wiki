@@ -4,7 +4,7 @@
 
 ***
 
-### Classic Style:
+### Classic Style
 
 ```lua
 		"classic_presets",
@@ -52,7 +52,7 @@
 
 ```
 
-### Dimps Style:
+### Dimps Style
 
 ```lua
 		"gba_hud",
@@ -70,7 +70,7 @@
 		"gba_thok"
 ```
 
-### Adventure Style:
+### Adventure Style
 
 ```lua
 		"dc_endtally",
