@@ -1,0 +1,129 @@
+***
+
+# Styles - Add-on Support since 3.240
+
+***
+
+
+### Custom Life Icons
+
+Each style pack's HUD style features the ability to take custom icons. Allowing custom content creator by mere insert of appropriately named graphic to Graphics folder to add custom icon.
+
+There are currently 2 variants, following this naming scheme.
+
+1. Normal forms ----> "STYLES_\<Pack\>LIFE_\<Character\>"
+2. Super forms ------> "STYLES_**S**\<Pack\>LIFE_\<Character\>"
+
+- Replace \<Pack\> with corresponding pack index
+- Replace \<Character\> with corresponding name of the character
+
+#### These are current indexes for each HUD style:
+
+- Sonic 1/2            hud: S1
+- Sonic 3              hud: S3
+- Sonic CD             hud: CD
+- Sonic Mania          hud: MA
+- Sonic 3D Blast       hud: B3D
+
+- Sonic Advance 1      hud: ADV1
+- Sonic Advance 2      hud: ADV2
+- Sonic Advance 3      hud: ADV3
+- Sonic Rush           hud: RUSH
+- Sonic Rush Adventure hud: RHAD
+- Sonic Colors DS      hud: CODS
+
+- Sonic Adventure 2    hud: ADV
+
+#### Example: STYLES_S1LIFE_SONIC
+
+***
+
+### Adventure Style Level Header Options
+
+#### Some options to customize an Adventure title card into a level header:
+`1. Ability to force title card's color ----> Lua.styles_titlecard_color` <br />
+`Ex: "Lua.styles_titlecard_color = SKINCOLOR_RED"` [Color Options](https://www.wiki.srb2.org/wiki/List_of_skin_colors)
+
+`2. Ability to swap out "Stage: XX"----------> Lua.styles_dc_stagenum` <br />
+`Ex: "Lua.styles_dc_stagenum = 4"`
+
+`3. Ability to remove extended fade ---------> Lua.styles_titlecard_nofade` <br />
+`Ex: "Lua.styles_titlecard_nofade = 1"`
+
+`4. Adds Mission Header to Subtitle ---------> Lua.styles_mission` <br />
+`Ex: "Lua.styles_mission = 3" -> "3rd Mission: Random Subtitle"`
+
+`5. Renames "Mission" of Mission Header -----> Lua.styles_missiontag` <br />
+`Ex: "Lua.styles_missiontag = Objective:" -> "1st Objective: Random Subtitle"`
+
+***
+
+### Adventure Style Custom Ranking through level header
+
+These options allow you to set score requirement of individual ranks. They are not automatic, therefore you have to set all of them.
+
+`Lua.styles_ranks_a` <br />
+`Lua.styles_ranks_b` <br />
+`Lua.styles_ranks_c` <br />
+`Lua.styles_ranks_d` <br />
+
+***
+
+### API Hooks
+
+These hooks allow you to add behaviors in events. Similar to SRB2's own Hooks but with little bit more steps.
+We will use AddonLoaded hook to load all necessary functions and to check if styles were loaded.
+
+Styles Globals:
+
+```
+Style_AdventureVersion
+Style_DimpsVersion
+Style_ClassicVersion
+Style_Pack_Active
+```
+
+
+Setup Example:
+
+```lua
+
+local check_styles = true 
+
+addHook("AddonLoaded", function()
+ if check_styles and Style_Pack_Active and Style_AdventureVersion > 3250 then -- checks if adventure style is loaded
+   local API_module = tbsrequire("styles_api") -- Gets API module
+
+   -- Hooks function to the event.
+   API_module:event("TallySetup", function(player)
+     player.rings = 0
+     print("lmao")
+   end) 
+
+   --- ... more events
+
+   check_styles = nil -- confirms styles got loaded, no need to go through this code block again
+ end
+end)
+
+```
+
+WIP: Descriptions will come later.
+
+```lua
+"TallySetup"
+"TallyEnd"
+"TallySkip"
+"PreRankSetup" -- Adventure Style Only
+"RankSetup" -- Adventure Style Only
+
+"MonitorSpawn"
+"MonitorDeath"
+"MonitorLoot"
+
+"MonitorRemoval"
+```
+
+
+
+
