@@ -1,6 +1,6 @@
 ***
 
-# Styles - Add-on Support since 3.240
+# Styles - Add-on Support since 3.245 internal beta
 
 ***
 
