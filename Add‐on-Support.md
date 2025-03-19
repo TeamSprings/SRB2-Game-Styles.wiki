@@ -83,6 +83,11 @@ Style_ClassicVersion
 Style_Pack_Active
 ```
 
+Syntax:
+
+```
+   API_module:event(string hooktype, function f {(any: args)}, any: specifics)
+```
 
 Setup Example:
 
@@ -98,7 +103,7 @@ addHook("AddonLoaded", function()
    API_module:event("TallySetup", function(player)
      player.rings = 0
      print("lmao")
-   end) 
+   end)  
 
    --- ... more events
 
@@ -108,20 +113,51 @@ end)
 
 ```
 
-WIP: Descriptions will come later.
+WIP: Descriptions will come later. Discussion on how to involve hooks too.
 
 ```lua
-"TallySetup"
-"TallyEnd"
-"TallySkip"
-"PreRankSetup" -- Adventure Style Only
-"RankSetup" -- Adventure Style Only
+--
+-- TALLY SCREEN
+--
 
-"MonitorSpawn"
-"MonitorDeath"
-"MonitorLoot"
+"TallySetup" 
+-- At tally setup  -- func: (player_t player) -- future specifics: player.mo.skin
 
-"MonitorRemoval"
+"TallyEnd"   
+-- At tally's end  -- func: (player_t player) -- future specifics: player.mo.skin
+
+"TallySkip"  
+-- At tally's skip -- func: (player_t player) -- future specifics: player.mo.skin
+
+--
+-- MONITORS
+--
+
+"MonitorSpawn" 
+-- When monitor spawns
+-- func: (mobj_t mobj, mobj_t mobj item, mobj_t caps) - specified (int mobjtype)
+
+"MonitorDeath" 
+-- When monitor breaks 
+-- func: (mobj_t mobj, mobj_t mobj item, mobj_t caps, mobj_t boxicon) - specified (int mobjtype)
+
+"MonitorLoot"  
+-- When monitor spawns loot 
+-- func: (mobj_t mobj, mobj_t mobj item) -> return bool (true: Spawns loot) - specified (int mobjtype) 
+
+"MonitorRemoval" 
+-- When monitor is removed 
+-- func: (mobj_t mobj, mobj_t mobj item, mobj_t caps) - specified (int mobjtype)
+
+--
+-- FUTURE
+--
+
+-- Adventure Style Only
+
+"PreRankSetup" 
+"RankSetup"
+
 ```
 
 
