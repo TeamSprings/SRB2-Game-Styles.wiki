@@ -121,13 +121,40 @@ WIP: Descriptions will come later. Discussion on how to involve hooks too.
 --
 
 "TallySetup" 
--- At tally setup  -- func: (player_t player) -- future specifics: player.mo.skin
+-- At tally setup  
+-- func: (player_t player) 
+
+-- future specifics: player.mo.skin
+
+-- snippet:
+
+API_module:event("TallySetup", function(player)
+   player.rings = 0
+end, "sonic")  
 
 "TallyEnd"   
--- At tally's end  -- func: (player_t player) -- future specifics: player.mo.skin
+-- At tally's end  
+-- func: (player_t player) 
+
+-- future specifics: player.mo.skin
+
+-- snippet:
+
+API_module:event("TallyEnd", function(player)
+   player.rings = 0
+end, "sonic")
 
 "TallySkip"  
--- At tally's skip -- func: (player_t player) -- future specifics: player.mo.skin
+-- At tally's skip 
+-- func: (player_t player) 
+
+-- future specifics: player.mo.skin
+
+-- snippet:
+
+API_module:event("TallySkip", function(player)
+   player.rings = 0
+end, "sonic")
 
 --
 -- MONITORS
@@ -135,19 +162,71 @@ WIP: Descriptions will come later. Discussion on how to involve hooks too.
 
 "MonitorSpawn" 
 -- When monitor spawns
--- func: (mobj_t mobj, mobj_t mobj item, mobj_t caps) - specified (int mobjtype)
+-- func: (mobj_t mobj, mobj_t item, mobj_t caps) 
+
+-- specified (int mobjtype)
+
+-- snippets:
+
+API_module:event("MonitorSpawn", function(mobj, item, caps)
+   mobj.alpha = 0
+end, MT_RING_BOX)
+
+API_module:event("MonitorSpawn", function(mobj, item, caps)
+   mobj.alpha = 0
+end)
 
 "MonitorDeath" 
 -- When monitor breaks 
--- func: (mobj_t mobj, mobj_t mobj item, mobj_t caps, mobj_t boxicon) - specified (int mobjtype)
+-- func: (mobj_t mobj, mobj_t item, mobj_t caps, mobj_t boxicon) 
+
+-- specified (int mobjtype)
+
+-- snippets:
+
+API_module:event("MonitorDeath", function(mobj, item, caps, boxicon)
+   mobj.alpha = 0
+end, MT_RING_BOX)
+
+API_module:event("MonitorDeath", function(mobj, item, caps, boxicon)
+   mobj.alpha = 0
+end)
 
 "MonitorLoot"  
 -- When monitor spawns loot 
--- func: (mobj_t mobj, mobj_t mobj item) -> return bool (true: Spawns loot) - specified (int mobjtype) 
+-- func: (mobj_t mobj, mobj_t item) -> return bool (true: Spawns loot) 
+
+-- specified (int mobjtype) 
+
+-- snippets:
+
+API_module:event("MonitorLoot", function(mobj, item)
+   mobj.alpha = 0
+
+   return true
+end, MT_RING_BOX)
+
+API_module:event("MonitorLoot", function(mobj, item)
+   mobj.alpha = 0
+
+   return true
+end)
 
 "MonitorRemoval" 
 -- When monitor is removed 
--- func: (mobj_t mobj, mobj_t mobj item, mobj_t caps) - specified (int mobjtype)
+-- func: (mobj_t mobj, mobj_t item, mobj_t caps) 
+
+-- specified (int mobjtype)
+
+-- snippets:
+
+API_module:event("MonitorRemoval", function(mobj, item, caps)
+   print("welp")
+end, MT_RING_BOX)
+
+API_module:event("MonitorRemoval", function(mobj, item, caps)
+   print("welp")
+end)
 
 --
 -- FUTURE
