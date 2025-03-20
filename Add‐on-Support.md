@@ -124,7 +124,7 @@ WIP: Descriptions will come later. Discussion on how to involve hooks too.
 -- At tally setup  
 -- func: (player_t player) 
 
--- future specifics: player.mo.skin
+-- specified (string player_skin)
 
 -- snippet:
 
@@ -136,7 +136,7 @@ end, "sonic")
 -- At tally's end  
 -- func: (player_t player) 
 
--- future specifics: player.mo.skin
+-- specified (string player_skin)
 
 -- snippet:
 
@@ -148,7 +148,7 @@ end, "sonic")
 -- At tally's skip 
 -- func: (player_t player) 
 
--- future specifics: player.mo.skin
+-- specified (string player_skin)
 
 -- snippet:
 
