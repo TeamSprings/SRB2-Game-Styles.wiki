@@ -178,35 +178,35 @@ end)
 
 "MonitorDeath" 
 -- When monitor breaks 
--- func: (mobj_t mobj, mobj_t item, mobj_t caps, mobj_t boxicon) 
+-- func: (mobj_t mobj, mobj_t item, mobj_t caps, mobj_t boxicon, mobj_t destroyer, mobj_t source) 
 
 -- specified (int mobjtype)
 
 -- snippets:
 
-API_module:event("MonitorDeath", function(mobj, item, caps, boxicon)
+API_module:event("MonitorDeath", function(mobj, item, caps, boxicon, destroyer, source)
    mobj.alpha = 0
 end, MT_RING_BOX)
 
-API_module:event("MonitorDeath", function(mobj, item, caps, boxicon)
+API_module:event("MonitorDeath", function(mobj, item, caps, boxicon, destroyer, source)
    mobj.alpha = 0
 end)
 
 "MonitorLoot"  
 -- When monitor spawns loot 
--- func: (mobj_t mobj, mobj_t item) -> return bool (true: Spawns loot) 
+-- func: (mobj_t mobj, mobj_t item, mobj_t destroyer, mobj_t source) -> return bool (true: Spawns loot) 
 
 -- specified (int mobjtype) 
 
 -- snippets:
 
-API_module:event("MonitorLoot", function(mobj, item)
+API_module:event("MonitorLoot", function(mobj, item, destroyer, source)
    mobj.alpha = 0
 
    return true
 end, MT_RING_BOX)
 
-API_module:event("MonitorLoot", function(mobj, item)
+API_module:event("MonitorLoot", function(mobj, item, destroyer, source)
    mobj.alpha = 0
 
    return true
@@ -214,19 +214,33 @@ end)
 
 "MonitorRemoval" 
 -- When monitor is removed 
--- func: (mobj_t mobj, mobj_t item, mobj_t caps) 
+-- func: (mobj_t mobj, mobj_t item, mobj_t caps, mobj_t destroyer) 
 
 -- specified (int mobjtype)
 
 -- snippets:
 
-API_module:event("MonitorRemoval", function(mobj, item, caps)
+API_module:event("MonitorRemoval", function(mobj, item, caps, destroyer)
    print("welp")
 end, MT_RING_BOX)
 
-API_module:event("MonitorRemoval", function(mobj, item, caps)
+API_module:event("MonitorRemoval", function(mobj, item, caps, destroyer)
    print("welp")
 end)
+
+--
+-- NON HOOK
+--
+
+-- Monitors also have function custom field mobj_t.styles_special_case, in which you can define special cases of the loot per monitor
+-- 
+-- ex. mobj.styles_special_case = encore_thinker.pop
+--
+
+-- Monitors also have function custom field mobj_t.styles_special_case, in which you can define special cases of the loot per monitor
+-- 
+-- ex. mobj.styles_special_case = encore_thinker.pop
+--
 
 --
 -- FUTURE
@@ -236,6 +250,9 @@ end)
 
 "PreRankSetup" 
 "RankSetup"
+
+
+
 
 ```
 
