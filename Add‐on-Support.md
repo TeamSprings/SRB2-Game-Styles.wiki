@@ -38,6 +38,16 @@ There are currently 2 variants, following this naming scheme.
 
 ***
 
+### Custom Sonic Advance 3 Rings Icon
+
+Similarly to life icons, you can add custom graphics for each character string.
+
+Format: "STYLES_ADV3RINGS_\<Character\>"
+
+#### Example: STYLES_ADV3RINGS_SONIC
+
+***
+
 ### Adventure Style Level Header Options
 
 #### Some options to customize an Adventure title card into a level header:
