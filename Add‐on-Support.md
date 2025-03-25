@@ -1,6 +1,6 @@
 ***
 
-# Styles - Add-on Support since 3.245 internal beta
+# Styles - Add-on Support since 3.255 internal beta
 
 ***
 
@@ -239,6 +239,26 @@ API_module:event("MonitorRemoval", function(mobj, item, caps, destroyer)
 end)
 
 --
+-- ADVENTURE STYLE ONLY HOOK
+--
+
+"RankSetup"
+-- When player gets rank in intermission 
+-- func: (player_t player, string rank) 
+
+-- specified (string player_skin)
+
+-- snippets:
+
+API_module:event("RankSetup", function(player, rank)
+   print(rank)
+end, "sonic")
+
+API_module:event("RankSetup", function(player, rank)
+   print(rank)
+end)
+
+--
 -- NON HOOK
 --
 
@@ -253,16 +273,26 @@ end)
 --
 
 --
--- FUTURE
+-- ADVENTURE STYLE FLICKIES
 --
 
--- Adventure Style Only
+Styles_SAFlickyList
+-- List of Flickies (Global - MT_ list) - feel free to add/remove
 
-"PreRankSetup" 
-"RankSetup"
+Styles_SAFlickyData
+-- Flicky Data (Global - [MT_] = {name = string, type = string enum{flight, speed, power}}) - feel free to add/remove
 
+Styles_SAFlickyBubble
+-- Spawn function for the SA1 Bubble
 
+Styles_SAFlickyTouch
+-- Touch function for the SA1 Bubble
 
+--
+-- S3K ICONS
+--
+
+S3K_graphic_lvl_icon:assign(level_string name, patch_string gfx)
 
 ```
 
