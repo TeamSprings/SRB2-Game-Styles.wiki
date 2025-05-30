@@ -491,7 +491,7 @@ local cinematicSequence = {
                 actors.myNPC_start_z = npc.z
             end
 
-            library.moveObj("sine", npc, current_tics,
+            library.moveObj("outsine", npc, current_tics,
                             start_x, start_y, start_z,
                             start_x + 300*FRACUNIT, start_y, start_z)
 
