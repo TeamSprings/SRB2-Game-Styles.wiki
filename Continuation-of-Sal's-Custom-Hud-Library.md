@@ -238,6 +238,8 @@ This function allows you to enable or disable specific "raw" HUD additions ident
 
 **Note:** The `customhud.rawAdditions` table (a nested table of raw additions per hook type) is directly exposed. Advanced modders can interact with this table directly to gain granular control over raw HUD elements, even potentially "graduating" them to full `customhud.SetupItem` management.
 
+**MORE IMPORTANT NOTE:** The library has to be loaded first before any other HUD to be used in this context. It cannot retroactively register items.
+
 ---
 
 ## 7. HUD Hooks
