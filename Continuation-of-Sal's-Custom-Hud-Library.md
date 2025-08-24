@@ -265,7 +265,7 @@ Here are the primary hooks and their typical function signatures:
 *   **`"overlay"`**: For drawing elements that should appear over almost everything else in-game.
     *   `function(v, player, camera)`
 *   **`"system"`**: For general system-level drawing, usually for global effects.
-    *   `function(v, player)`
+    *   `function(v)`
 *   **`"escpanel"`**: For drawing elements on the ESC menu.
     *   `function(v, x, y, width, height)`
 *   **`"continue"`**: For drawing elements on the continue screen.
