@@ -1,4 +1,4 @@
-# Originally TehRealSal's library, continued under Team Springs wing.
+# Continuation of TehRealSal's library.
 
 ## Documentation written by Gemini AI LLM 
 
